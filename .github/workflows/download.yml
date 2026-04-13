@@ -1,0 +1,19 @@
+name: Download Elasticsearch Image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Elasticsearch 8.19.14
+        run: |
+          docker pull elastic/elasticsearch:8.19.14
+          docker save -o elasticsearch.tar elastic/elasticsearch:8.19.14
+      
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: elasticsearch-image
+          path: elasticsearch.tar
